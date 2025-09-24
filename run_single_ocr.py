@@ -11,6 +11,16 @@ def main():
     print("Cargando credenciales desde el archivo .env...")
     load_dotenv()
 
+    # Verificación extra: Asegurarse de que el archivo de credenciales existe ANTES de llamar a la API
+    credentials_path = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
+    if not credentials_path or not os.path.exists(credentials_path):
+        print("\n--- ERROR DE CONFIGURACIÓN ---")
+        print(f"No se pudo encontrar el archivo de credenciales: '{credentials_path}'")
+        print("Por favor, asegúrate de que:")
+        print("1. El archivo .env tiene el nombre correcto del archivo .json.")
+        print("2. El archivo .json está en la misma carpeta que tus scripts (Facturas/).")
+        return
+
     # 2. Definir la ruta a la imagen que quieres procesar
     image_filename = "Captura de pantalla 2025-09-24 120019.png"
     image_path = os.path.join('images_to_process', image_filename)

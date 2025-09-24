@@ -1,4 +1,4 @@
-# /path/to/your/project/ocr-data-extractor/ocr_processor.py
+# d:\UNIVERSIDAD\6 Semestre\Emergentes\Facturas\ocr_processor.py
 import re
 from google.cloud import vision
 import pandas as pd
@@ -33,7 +33,6 @@ def extract_text_from_image(image_path: str) -> str:
         return texts[0].description if texts else ""
     except Exception as e:
         print(f"Error al procesar la imagen {image_path}: {e}")
-        # Devuelve el error para que pueda ser mostrado en la interfaz
         raise e
 
 def find_numbers_in_text(text: str) -> list[float]:
@@ -53,7 +52,6 @@ def find_numbers_in_text(text: str) -> list[float]:
     text_decimal_point = text_no_thousands.replace(',', '.')
     
     # Expresión regular para encontrar números, incluyendo decimales.
-    # Busca secuencias de dígitos, opcionalmente seguidas de un punto y más dígitos.
     regex = r'\b\d+\.?\d*\b'
     
     numbers_str = re.findall(regex, text_decimal_point)
@@ -62,15 +60,7 @@ def find_numbers_in_text(text: str) -> list[float]:
 
 def analyze_image_data(image_path: str) -> dict:
     """
-    Esta es la función que tu app.py está intentando importar.
-
     Orquesta el proceso completo para una imagen: OCR, extracción de números y cálculo.
-
-    Args:
-        image_path: La ruta al archivo de imagen.
-
-    Returns:
-        Un diccionario con los resultados del análisis.
     """
     try:
         full_text = extract_text_from_image(image_path)
