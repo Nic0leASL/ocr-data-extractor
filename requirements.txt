@@ -1,0 +1,4 @@
+google-cloud-vision
+pandas
+Flask
+python-dotenv
